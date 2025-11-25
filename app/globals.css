@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 255 255 255;
+  --foreground: 15 23 42; /* slate-900 */
+  --card: 255 255 255;
+  --card-foreground: 15 23 42;
+  --muted: 241 245 249; /* slate-100 */
+  --muted-foreground: 71 85 105; /* slate-500 */
+  --accent: 236 253 245; /* green-50 */
+  --accent-foreground: 4 120 87; /* emerald-700 */
+  --ring: 51 171 255;
+}
+
+.dark {
+  --background: 2 6 23; /* slate-950 */
+  --foreground: 226 232 240; /* slate-200 */
+  --card: 15 23 42; /* slate-900 */
+  --card-foreground: 226 232 240;
+  --muted: 30 41 59; /* slate-800 */
+  --muted-foreground: 148 163 184; /* slate-400 */
+  --accent: 8 47 73; /* sky-950 */
+  --accent-foreground: 186 230 253; /* sky-200 */
+  --ring: 102 192 255;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-tajawal), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: rgb(var(--foreground));
+  background-color: rgb(var(--background));
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200/60 dark:border-slate-800/60 bg-[rgb(var(--card))] text-[rgb(var(--card-foreground))] shadow-sm;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium transition-all focus:outline-none focus:ring-2 focus:ring-[rgb(var(--ring))];
+}
+
+.btn-solid {
+  @apply bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 shadow-glow;
+}
+
+.btn-ghost {
+  @apply bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800;
+}
+
+.progress {
+  @apply h-3 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800;
+}
+
+.progress-bar {
+  @apply h-full rounded-full bg-brand-500;
+}
+
+.grid-auto {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
